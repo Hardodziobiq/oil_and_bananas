@@ -3,7 +3,7 @@ pub struct Happiness {
     /// OVERALL HAPPINESS
     overall: u8,
 
-    /// MAIN HAPPINESS CONDTIONS 
+    /// MAIN HAPPINESS CONDTIONS
     crime_safety: u8,
     crime_safety_weight: u8,
     entertainment: u8,
@@ -211,4 +211,3 @@ impl Happiness {
         self.overall = upper_value / lower_value;
     }
 }
-

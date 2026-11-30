@@ -1,12 +1,7 @@
 /// USES & IMPORTS
 use crate::{
-    domain::society::household::HouseholdId,
-    utils::society::{education::Education, sex::Sex, state::State, wealth::Wealth},
+    domain::society::{happiness::Happiness, household::HouseholdId}, utils::society::{education::Education, sex::Sex, state::State, wealth::Wealth},
 };
-
-/// PERSON CONSTRAINTS
-const HEALTH_MIN: u8 = 0;
-const HEALTH_MAX: u8 = 100;
 
 /// PERSON ID STRUCT
 #[derive(Clone, Copy)]
@@ -21,9 +16,9 @@ pub struct Person {
     sex: Sex,
 
     /// HAPPINESS
+    happiness: Happiness,
 
     /// CONDITION
-    health: u8,
     wealth: Wealth,
     state: State,
     education: Education,
@@ -41,7 +36,7 @@ impl Person {
         last_name: String,
         age: u8,
         sex: Sex,
-        health: u8,
+        happiness: Happiness,
         wealth: Wealth,
         state: State,
         education: Education,
@@ -53,7 +48,7 @@ impl Person {
             last_name,
             age,
             sex,
-            health,
+            happiness,
             wealth,
             state,
             education,
@@ -68,9 +63,6 @@ impl Person {
     /// UPDATING FUNCTIONS
     pub fn update_age(&mut self) {
         self.age += 1;
-    }
-    pub fn update_health(&mut self, new_health: u8) {
-        self.health = new_health.clamp(HEALTH_MIN, HEALTH_MAX);
     }
     pub fn update_wealth(&mut self, new_wealth: Wealth) {
         self.wealth = new_wealth;
@@ -95,14 +87,14 @@ impl Person {
     pub fn get_age(&self) -> u8 {
         self.age
     }
-    pub fn get_health(&self) -> u8 {
-        self.health
+    pub fn get_sex(&self) -> Sex {
+        self.sex
+    }
+    pub fn get_happiness(&self) -> &Happiness {
+        &self.happiness
     }
     pub fn get_wealth(&self) -> Wealth {
         self.wealth
-    }
-    pub fn get_sex(&self) -> Sex {
-        self.sex
     }
     pub fn get_state(&self) -> State {
         self.state
