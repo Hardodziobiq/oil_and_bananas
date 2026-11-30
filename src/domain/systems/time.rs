@@ -37,6 +37,7 @@ impl Time {
         if self.update_month_progress(dt) && self.next_month() {
             self.next_year();
         }
+        self.last_dt = dt;
     }
     pub fn change_time_multiplyer(&mut self, new_time_multiplyer: TimeMultiplyer) {
         self.time_multiplyer = new_time_multiplyer.to_float();
@@ -55,11 +56,13 @@ impl Time {
     pub fn get_last_dt(&self) -> f32 {
         self.last_dt
     }
+    pub fn get_last_dt_with_time_multiplyer(&self) -> f32 {
+        self.last_dt * self.time_multiplyer
+    }
 }
 
 /// TIME UTILITY FUNCTIONS
 impl Time {
-    /// UPDATE FUNCTION UTILITY FUNCTIONS
     fn update_month_progress(&mut self, dt: f32) -> bool {
         self.month_progress += dt * self.time_multiplyer / STANDARD_MILISECONDS_PER_MONTH;
         if 1.0 < self.month_progress {
@@ -91,7 +94,6 @@ pub enum TimeMultiplyer {
 
 /// TIME MULTIPLYER UTILITY FUNCTIONS
 impl TimeMultiplyer {
-    /// CHANGE MULTIPLYER FUNCTION UTILITY FUNCTIONS
     fn to_float(&self) -> f32 {
         match self {
             TimeMultiplyer::Freeze => 0.0,

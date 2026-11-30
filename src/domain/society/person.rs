@@ -20,6 +20,8 @@ pub struct Person {
     age: u8,
     sex: Sex,
 
+    /// HAPPINESS
+
     /// CONDITION
     health: u8,
     wealth: Wealth,
