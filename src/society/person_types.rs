@@ -17,15 +17,22 @@ pub enum Sex {
 
 // ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- //
 
+/// ADULTHOOD ENUM
+pub enum Adulthood {
+    Child,
+    Teen,
+    Adult,
+}
+
+// ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- //
+
 /// STATE ENUM
 #[derive(Clone, Copy)]
 pub enum State {
-    Child,
     Student,
     Employed,
     Unemployed,
     Pensioner,
-    Criminal,
 }
 
 // ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- //
