@@ -1,8 +1,9 @@
 /// USES & IMPORTS
-use serde::{Deserialize, Serialize};
+use crate::utils::config::loader::Loader;
+use serde::Deserialize;
 
 /// HAPPINESS INITIAL CONFIG
-#[derive(Serialize, Deserialize)]
+#[derive(Deserialize)]
 pub struct HappinessInitialConfig {
     happiness_clamp_min: f32,
     happiness_clamp_max: f32,
@@ -10,15 +11,17 @@ pub struct HappinessInitialConfig {
     weight_clamp_max: f32,
 }
 
+/// HAPPINESS TOML LOADING PATH
+const HAPPINESS_INITIAL_CONFIG_TOML_CONTENT: &str = include_str!(concat!(
+    env!("CARGO_MANIFEST_DIR"),
+    "/src/assets/happiness_initial_config.toml"
+));
+
 /// MAIN LOADING FUNCTIONS
 impl HappinessInitialConfig {
-    const PATH: &str = include_str!(concat!(
-        env!("CARGO_MANIFEST_DIR"),
-        "/src/assets/happiness_initial_config.toml"
-    ));
     pub fn load() -> Self {
-        toml::from_str::<HappinessInitialConfig>(Self::PATH)
-            .expect("Bad asset path - happiness_initial_config.toml.")
+        let section: &str = "happiness_initial_config";
+        Loader::load_section(HAPPINESS_INITIAL_CONFIG_TOML_CONTENT, section)
     }
 }
 

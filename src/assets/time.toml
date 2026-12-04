@@ -1,9 +1,6 @@
-[time]
-era = "Colonial"
+[time_era_config]
+era = "ColonialEra"
 eras_beggining_years = [1880, 1914, 1946, 1991]
-month = 1
-year = 1880
-month_progress = 0.0
-time_multiplyer = 1.0
+
+[time_flow_config]
 miliseconds_per_month = 20_000.0
-last_dt = 0.0
