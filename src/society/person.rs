@@ -1,6 +1,8 @@
 /// USES & IMPORTS
-use crate::{
-    domain::society::{happiness::Happiness, household::HouseholdId}, utils::society::{education::Education, sex::Sex, state::State, wealth::Wealth},
+use crate::society::{
+    happiness::Happiness,
+    household::HouseholdId,
+    person_types::{Education, Sex, State, Wealth},
 };
 
 /// PERSON ID STRUCT
@@ -24,7 +26,7 @@ pub struct Person {
     education: Education,
 
     /// FAMILY
-    parents: [Option<PersonId>; 2],
+    parents: Vec<Option<PersonId>>,
     household_id: HouseholdId,
 }
 
@@ -40,7 +42,7 @@ impl Person {
         wealth: Wealth,
         state: State,
         education: Education,
-        parents: [Option<PersonId>; 2],
+        parents: Vec<Option<PersonId>>,
         household_id: HouseholdId,
     ) -> Self {
         Self {
@@ -90,9 +92,6 @@ impl Person {
     pub fn get_sex(&self) -> Sex {
         self.sex
     }
-    pub fn get_happiness(&self) -> &Happiness {
-        &self.happiness
-    }
     pub fn get_wealth(&self) -> Wealth {
         self.wealth
     }
@@ -102,11 +101,129 @@ impl Person {
     pub fn get_education(&self) -> Education {
         self.education
     }
-    pub fn get_parents(&self) -> &[Option<PersonId>; 2] {
+    pub fn get_parents(&self) -> &[Option<PersonId>] {
         &self.parents
     }
     pub fn get_household_id(&self) -> HouseholdId {
         self.household_id
+    }
+
+    /// HAPPINESS UPDATING FUNCTIONS
+    pub fn update_crime_safety(&mut self, new_crime_safety: f32) {
+        self.happiness.update_crime_safety(new_crime_safety);
+    }
+    pub fn update_crime_safety_weight(&mut self, new_crime_safety_weight: f32) {
+        self.happiness
+            .update_crime_safety_weight(new_crime_safety_weight);
+    }
+    pub fn update_entertainment(&mut self, new_entertainment: f32) {
+        self.happiness.update_entertainment(new_entertainment);
+    }
+    pub fn update_entertainment_weight(&mut self, new_entertainment_weight: f32) {
+        self.happiness
+            .update_entertainment_weight(new_entertainment_weight);
+    }
+    pub fn update_food(&mut self, new_food: f32) {
+        self.happiness.update_food(new_food);
+    }
+    pub fn update_food_weight(&mut self, new_food_weight: f32) {
+        self.happiness.update_food_weight(new_food_weight);
+    }
+    pub fn update_healthcare(&mut self, new_healthcare: f32) {
+        self.happiness.update_healthcare(new_healthcare);
+    }
+    pub fn update_healthcare_weight(&mut self, new_healthcare_weight: f32) {
+        self.happiness
+            .update_healthcare_weight(new_healthcare_weight);
+    }
+    pub fn update_housing(&mut self, new_housing: f32) {
+        self.happiness.update_housing(new_housing);
+    }
+    pub fn update_housing_weight(&mut self, new_housing_weight: f32) {
+        self.happiness.update_housing_weight(new_housing_weight);
+    }
+    pub fn update_job(&mut self, new_job: f32) {
+        self.happiness.update_job(new_job);
+    }
+    pub fn update_job_weight(&mut self, new_job_weight: f32) {
+        self.happiness.update_job_weight(new_job_weight);
+    }
+    pub fn update_liberty(&mut self, new_liberty: f32) {
+        self.happiness.update_liberty(new_liberty);
+    }
+    pub fn update_liberty_weight(&mut self, new_liberty_weight: f32) {
+        self.happiness.update_liberty_weight(new_liberty_weight);
+    }
+    pub fn update_religion(&mut self, new_religion: f32) {
+        self.happiness.update_religion(new_religion);
+    }
+    pub fn update_religion_weight(&mut self, new_religion_weight: f32) {
+        self.happiness.update_religion_weight(new_religion_weight);
+    }
+
+    /// HAPPINESS GETTING FUNCTIONS
+    pub fn get_happiness_clamp_min(&self) -> f32 {
+        self.happiness.get_happiness_clamp_min()
+    }
+    pub fn get_happiness_clamp_max(&self) -> f32 {
+        self.happiness.get_happiness_clamp_max()
+    }
+    pub fn get_weight_clamp_min(&self) -> f32 {
+        self.happiness.get_weight_clamp_min()
+    }
+    pub fn get_weight_clamp_max(&self) -> f32 {
+        self.happiness.get_weight_clamp_max()
+    }
+    pub fn get_overall(&self) -> f32 {
+        self.happiness.get_overall()
+    }
+    pub fn get_crime_safety(&self) -> f32 {
+        self.happiness.get_crime_safety()
+    }
+    pub fn get_crime_safety_weight(&self) -> f32 {
+        self.happiness.get_crime_safety_weight()
+    }
+    pub fn get_entertainment(&self) -> f32 {
+        self.happiness.get_entertainment()
+    }
+    pub fn get_entertainment_weight(&self) -> f32 {
+        self.happiness.get_entertainment_weight()
+    }
+    pub fn get_food(&self) -> f32 {
+        self.happiness.get_food()
+    }
+    pub fn get_food_weight(&self) -> f32 {
+        self.happiness.get_food_weight()
+    }
+    pub fn get_healthcare(&self) -> f32 {
+        self.happiness.get_healthcare()
+    }
+    pub fn get_healthcare_weight(&self) -> f32 {
+        self.happiness.get_healthcare_weight()
+    }
+    pub fn get_housing(&self) -> f32 {
+        self.happiness.get_housing()
+    }
+    pub fn get_housing_weight(&self) -> f32 {
+        self.happiness.get_housing_weight()
+    }
+    pub fn get_job(&self) -> f32 {
+        self.happiness.get_job()
+    }
+    pub fn get_job_weight(&self) -> f32 {
+        self.happiness.get_job_weight()
+    }
+    pub fn get_liberty(&self) -> f32 {
+        self.happiness.get_liberty()
+    }
+    pub fn get_liberty_weight(&self) -> f32 {
+        self.happiness.get_liberty_weight()
+    }
+    pub fn get_religion(&self) -> f32 {
+        self.happiness.get_religion()
+    }
+    pub fn get_religion_weight(&self) -> f32 {
+        self.happiness.get_religion_weight()
     }
 }
 
