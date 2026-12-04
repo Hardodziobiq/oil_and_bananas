@@ -1,9 +1,48 @@
 /// USES & IMPORTS
-use crate::systems::system_types::{Era, TimeMultiplyer};
-use serde::{Deserialize, Serialize};
+use crate::{
+    systems::system_types::{Era, TimeMultiplyer},
+    utils::config::loader::Loader,
+};
+use serde::Deserialize;
+
+/// TIME TOML LOADING PATH
+const TIME_TOML_CONTENT: &str =
+    include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/assets/time.toml"));
+
+/// TIME CONFIG STRUCT
+#[derive(Deserialize)]
+pub struct TimeEraConfig {
+    era: Era,
+    eras_beggining_years: [u32; 4],
+}
+
+/// TIME ERA CONFIG MAIN LOADING FUNCTION
+impl TimeEraConfig {
+    pub fn load() -> Self {
+        let section: &str = "time_era_config";
+        Loader::load_section(TIME_TOML_CONTENT, section)
+    }
+}
+
+// ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- //
+
+/// TIME FLOW CONFIG
+#[derive(Deserialize)]
+pub struct TimeFlowConfig {
+    miliseconds_per_month: f32,
+}
+
+/// TIME FLOW CONFIG MAIN LOADING FUNCTION
+impl TimeFlowConfig {
+    pub fn load() -> Self {
+        let section: &str = "time_flow_config";
+        Loader::load_section(TIME_TOML_CONTENT, section)
+    }
+}
+
+// ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- ----- //
 
 /// TIME STRUCT
-#[derive(Serialize, Deserialize)]
 pub struct Time {
     /// ERAS
     era: Era,
@@ -22,11 +61,19 @@ pub struct Time {
     last_dt: f32,
 }
 
-/// MAIN LOADING FUNCTION
+/// TIME MAIN CONSTRUCTOR
 impl Time {
-    const PATH: &str = include_str!(concat!(env!("CARGO_MANIFEST_DIR"), "/src/assets/time.toml"));
-    pub fn load() -> Self {
-        toml::from_str::<Time>(Self::PATH).expect("Bad asset path - time.toml.")
+    pub fn new(time_era_config: TimeEraConfig, time_flow_config: TimeFlowConfig) -> Self {
+        Self {
+            era: time_era_config.era,
+            eras_beggining_years: time_era_config.eras_beggining_years,
+            month: 1,
+            year: time_era_config.eras_beggining_years[time_era_config.era as usize],
+            month_progress: 0.0,
+            time_multiplyer: 1.0,
+            miliseconds_per_month: time_flow_config.miliseconds_per_month,
+            last_dt: 0.0,
+        }
     }
 }
 

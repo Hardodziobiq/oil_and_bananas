@@ -1,8 +1,8 @@
 /// USES & IMPORTS
-use serde::{Deserialize, Serialize};
+use serde::Deserialize;
 
 /// ERA ENUM
-#[derive(Clone, Copy, Serialize, Deserialize)]
+#[derive(Clone, Copy, Deserialize)]
 pub enum Era {
     ColonialEra,
     WorldWars,
