@@ -1,0 +1,5 @@
+[happiness_initial_config]
+happiness_clamp_min = 0.000
+happiness_clamp_max = 100.0
+weight_clamp_min = 0.00
+weight_clamp_max = 10.0

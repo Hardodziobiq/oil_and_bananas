@@ -1,3 +1,3 @@
 /// MOD DECLARATION
 pub mod economy;
-pub mod society;
+pub mod infrastructure;

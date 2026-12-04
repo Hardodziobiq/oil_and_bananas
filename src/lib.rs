@@ -1,3 +1,5 @@
 /// MOD DECLARATION
-pub mod domain;
+pub mod infrastructure;
+pub mod society;
+pub mod systems;
 pub mod utils;
